@@ -1,0 +1,245 @@
+/* ============================================================
+   home.css — Hero y portada principal
+   ============================================================ */
+
+/* ─── HERO ──────────────────────────────────────────────── */
+.jpf-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: hidden;
+  background-color: var(--color-negro);
+
+  /* Textura sutil de fondo */
+  background-image:
+    radial-gradient(
+      ellipse 80% 60% at 70% 50%,
+      rgba(200, 169, 110, 0.06) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 80% at 20% 80%,
+      rgba(123, 154, 184, 0.04) 0%,
+      transparent 60%
+    );
+}
+
+/* Línea diagonal decorativa */
+.jpf-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 25%;
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-borde) 20%,
+    var(--color-borde) 80%,
+    transparent 100%
+  );
+  opacity: 0.4;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(10, 10, 10, 0.95) 0%,
+    rgba(10, 10, 10, 0.7) 60%,
+    rgba(10, 10, 10, 0.3) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── CONTENIDO HERO ────────────────────────────────────── */
+.hero-contenido {
+  position: relative;
+  z-index: 1;
+  padding: var(--sp-xl) var(--sp-lg);
+  max-width: 680px;
+
+  /* Animación de entrada */
+  animation: heroEntrada 1.2s var(--ease) both;
+}
+
+@keyframes heroEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--acento-teatro);
+  margin-bottom: var(--sp-sm);
+  animation: heroEntrada 1s 0.15s var(--ease) both;
+}
+
+.hero-nombre {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 1;
+  color: var(--color-blanco);
+  margin-bottom: var(--sp-md);
+  animation: heroEntrada 1s 0.25s var(--ease) both;
+}
+
+.hero-nombre em {
+  color: var(--acento-teatro);
+  font-style: italic;
+}
+
+.hero-bajada {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--color-texto-dim);
+  line-height: 1.7;
+  margin-bottom: var(--sp-lg);
+  animation: heroEntrada 1s 0.35s var(--ease) both;
+}
+
+.hero-acciones {
+  display: flex;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+  animation: heroEntrada 1s 0.45s var(--ease) both;
+}
+
+/* ─── BLOQUES DE ÁREAS ──────────────────────────────────── */
+.hero-areas {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  z-index: 1;
+  border-top: 1px solid var(--color-borde);
+
+  animation: heroEntrada 1s 0.6s var(--ease) both;
+}
+
+.area-bloque {
+  padding: var(--sp-md) var(--sp-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: background-color var(--dur) var(--ease);
+  cursor: default;
+}
+
+.area-teatro {
+  border-right: 1px solid var(--color-borde);
+  background-color: rgba(200, 169, 110, 0.03);
+}
+
+.area-teatro:hover {
+  background-color: rgba(200, 169, 110, 0.06);
+}
+
+.area-academia {
+  background-color: rgba(123, 154, 184, 0.03);
+}
+
+.area-academia:hover {
+  background-color: rgba(123, 154, 184, 0.06);
+}
+
+.area-icono {
+  font-size: 1.2rem;
+  margin-bottom: 0.2rem;
+  filter: grayscale(60%);
+}
+
+.area-bloque h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-blanco);
+  margin: 0;
+}
+
+.area-teatro h2 {
+  color: var(--acento-teatro);
+}
+.area-academia h2 {
+  color: var(--acento-academia);
+}
+
+.area-bloque p {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  margin: 0;
+}
+
+.area-link {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 0.4rem;
+  transition: color var(--dur);
+  text-decoration: none;
+}
+
+.area-teatro .area-link {
+  color: var(--acento-teatro);
+}
+.area-academia .area-link {
+  color: var(--acento-academia);
+}
+.area-teatro .area-link:hover {
+  color: var(--acento-hover);
+}
+.area-academia .area-link:hover {
+  color: #9bbdd8;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .hero-contenido {
+    padding: var(--sp-lg) var(--sp-md);
+  }
+
+  .hero-areas {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid var(--color-borde);
+    margin-top: var(--sp-lg);
+  }
+
+  .area-bloque {
+    padding: var(--sp-md);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-areas {
+    grid-template-columns: 1fr;
+  }
+
+  .area-teatro {
+    border-right: none;
+    border-bottom: 1px solid var(--color-borde);
+  }
+}

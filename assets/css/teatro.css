@@ -1,0 +1,174 @@
+/* ============================================================
+   teatro.css — Sección Teatro: Actuación & Dirección
+   ============================================================ */
+
+/* ─── HERO DE SECCIÓN ───────────────────────────────────── */
+.seccion-teatro {
+  min-height: 100vh;
+}
+
+.teatro-header {
+  background: linear-gradient(
+    160deg,
+    var(--color-oscuro) 0%,
+    rgba(200, 169, 110, 0.04) 100%
+  );
+  margin-left: 0;
+  padding-left: calc(
+    var(--sp-md) + 3px
+  ); /* compensa el border-left del .teatro-header */
+}
+
+/* ─── GRID DE OBRAS ─────────────────────────────────────── */
+.obras-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--sp-md);
+}
+
+/* ─── CARD DE OBRA ──────────────────────────────────────── */
+.obra-card {
+  background-color: var(--color-oscuro);
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  overflow: hidden;
+  transition:
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+  display: flex;
+  flex-direction: column;
+}
+
+.obra-card:hover {
+  border-color: var(--acento-teatro);
+  transform: translateY(-3px);
+}
+
+.obra-card.direccion:hover {
+  border-color: var(--acento-academia);
+}
+
+/* Imagen */
+.obra-imagen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--color-medio);
+}
+
+.obra-imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(30%);
+  transition:
+    filter var(--dur) var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.obra-card:hover .obra-imagen img {
+  filter: grayscale(0%);
+  transform: scale(1.03);
+}
+
+/* Botón de video */
+.obra-play {
+  position: absolute;
+  bottom: var(--sp-sm);
+  right: var(--sp-sm);
+  width: 36px;
+  height: 36px;
+  background-color: rgba(10, 10, 10, 0.85);
+  border: 1px solid var(--acento-teatro);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--acento-teatro);
+  text-decoration: none;
+  transition:
+    background-color var(--dur),
+    color var(--dur);
+  backdrop-filter: blur(4px);
+}
+
+.obra-play:hover {
+  background-color: var(--acento-teatro);
+  color: var(--color-negro);
+}
+
+/* Info textual */
+.obra-info {
+  padding: var(--sp-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.obra-año {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--acento-teatro);
+  text-transform: uppercase;
+}
+
+.obra-card.direccion .obra-año {
+  color: var(--acento-academia);
+}
+
+.obra-titulo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-blanco);
+  line-height: 1.2;
+  margin: 0;
+}
+
+.obra-rol {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-texto-dim);
+  margin: 0;
+}
+
+.obra-meta {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-dim);
+  text-transform: uppercase;
+  padding-top: 0.2rem;
+  border-top: 1px solid var(--color-borde);
+  margin: 0;
+}
+
+.obra-descripcion {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-texto-dim);
+  line-height: 1.6;
+  margin: 0.4rem 0 0;
+}
+
+/* ─── ESTADO VACÍO ──────────────────────────────────────── */
+.sin-obras {
+  grid-column: 1 / -1;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-texto-dim);
+  text-align: center;
+  padding: var(--sp-lg) 0;
+  letter-spacing: 0.1em;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .obras-grid {
+    grid-template-columns: 1fr;
+  }
+}

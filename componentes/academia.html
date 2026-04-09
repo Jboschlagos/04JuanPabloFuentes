@@ -1,0 +1,65 @@
+<section class="seccion-academia">
+  <!-- Header de sección -->
+  <div class="seccion-header academia-header">
+    <div class="container">
+      <p class="seccion-label">Área</p>
+      <h1 class="seccion-titulo">Academia</h1>
+      <p class="seccion-descripcion">
+        Investigador y docente universitario. Trabajo situado en la intersección
+        entre la práctica escénica y el pensamiento crítico sobre el teatro.
+      </p>
+    </div>
+  </div>
+
+  <!-- Líneas de investigación -->
+  <div class="container seccion-contenido">
+    <div class="lineas-investigacion">
+      <h2 class="subseccion-titulo">Líneas de investigación</h2>
+      <ul id="lineas-lista" class="lineas-lista">
+        <!-- Renderizado por academia.js si se desea, o estático -->
+        <li>Dramaturgias contemporáneas latinoamericanas</li>
+        <li>Pedagogías teatrales</li>
+        <li>Teatro y memoria</li>
+      </ul>
+    </div>
+
+    <!-- Tabs: Publicaciones / Docencia / Proyectos -->
+    <div class="jpf-tabs" role="tablist">
+      <button class="jpf-tab active" data-tab="publicaciones" role="tab">
+        Publicaciones
+      </button>
+      <button class="jpf-tab" data-tab="docencia" role="tab">Docencia</button>
+      <button class="jpf-tab" data-tab="proyectos" role="tab">Proyectos</button>
+    </div>
+
+    <!-- PUBLICACIONES -->
+    <div id="tab-publicaciones" class="tab-panel active">
+      <div id="lista-publicaciones"></div>
+    </div>
+
+    <!-- DOCENCIA -->
+    <div id="tab-docencia" class="tab-panel">
+      <div id="lista-docencia" class="docencia-timeline"></div>
+    </div>
+
+    <!-- PROYECTOS -->
+    <div id="tab-proyectos" class="tab-panel">
+      <div id="lista-proyectos" class="proyectos-lista"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll(".jpf-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll(".jpf-tab")
+        .forEach((b) => b.classList.remove("active"));
+      document
+        .querySelectorAll(".tab-panel")
+        .forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+</script>

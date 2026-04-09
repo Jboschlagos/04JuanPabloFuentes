@@ -1,0 +1,474 @@
+/* ============================================================
+   style.css — Variables globales, base, navbar, footer
+   Juan Pablo Fuentes | Teatro & Academia
+   ============================================================ */
+
+/* ─── TOKENS DE DISEÑO ─────────────────────────────────── */
+:root {
+  /* Paleta */
+  --color-negro: #0a0a0a;
+  --color-oscuro: #111111;
+  --color-medio: #1c1c1c;
+  --color-borde: #2a2a2a;
+  --color-texto: #e8e4dc;
+  --color-texto-dim: #8a8278;
+  --color-blanco: #f5f1eb;
+
+  /* Acentos: dorado para Teatro, gris azulado para Academia */
+  --acento-teatro: #c8a96e;
+  --acento-academia: #7b9ab8;
+  --acento-hover: #e0c48a;
+
+  /* Tipografías */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "DM Mono", "Courier New", monospace;
+
+  /* Espaciados */
+  --sp-xs: 0.5rem;
+  --sp-sm: 1rem;
+  --sp-md: 2rem;
+  --sp-lg: 4rem;
+  --sp-xl: 7rem;
+
+  /* Transiciones */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --dur: 0.3s;
+
+  /* Navbar height */
+  --navbar-h: 64px;
+}
+
+/* ─── RESET BASE ────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--color-negro);
+  color: var(--color-texto);
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* ─── TIPOGRAFÍA ────────────────────────────────────────── */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* ─── NAVBAR ────────────────────────────────────────────── */
+.jpf-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--navbar-h);
+  background-color: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-borde);
+  transition: background-color var(--dur) var(--ease);
+}
+
+/* Marca */
+.jpf-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-decoration: none;
+}
+
+.brand-nombre {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-blanco);
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+
+.brand-titulo {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--color-texto-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Links de navegación */
+.jpf-navbar .nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  padding: 0.4rem 0.8rem;
+  border-bottom: 1px solid transparent;
+  transition:
+    color var(--dur),
+    border-color var(--dur);
+}
+
+.jpf-navbar .nav-link:hover,
+.jpf-navbar .nav-link.active {
+  color: var(--color-blanco);
+  border-bottom-color: var(--acento-teatro);
+}
+
+.jpf-navbar .nav-contacto {
+  color: var(--acento-teatro);
+  border: 1px solid var(--acento-teatro);
+  padding: 0.35rem 1rem;
+  border-radius: 2px;
+  transition:
+    background-color var(--dur),
+    color var(--dur);
+}
+
+.jpf-navbar .nav-contacto:hover {
+  background-color: var(--acento-teatro);
+  color: var(--color-negro);
+  border-bottom-color: transparent;
+}
+
+/* Dropdown */
+.jpf-dropdown {
+  background-color: var(--color-oscuro);
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  padding: var(--sp-xs) 0;
+  min-width: 200px;
+}
+
+.jpf-dropdown .dropdown-item {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  padding: 0.5rem 1.2rem;
+  transition:
+    color var(--dur),
+    background-color var(--dur);
+}
+
+.jpf-dropdown .dropdown-item:hover {
+  color: var(--color-blanco);
+  background-color: var(--color-medio);
+}
+
+/* Toggler móvil */
+.navbar-toggler {
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px 8px;
+}
+
+.toggler-linea {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background-color: var(--color-texto);
+  transition:
+    transform var(--dur),
+    opacity var(--dur);
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ─── CONTENIDO PRINCIPAL ───────────────────────────────── */
+#contenido {
+  padding-top: var(--navbar-h);
+  min-height: calc(100vh - var(--navbar-h));
+}
+
+/* ─── SECCIONES: HEADER COMPARTIDO ─────────────────────── */
+.seccion-header {
+  padding: var(--sp-lg) 0 var(--sp-md);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.seccion-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  margin-bottom: var(--sp-xs);
+}
+
+.seccion-titulo {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-blanco);
+  margin-bottom: var(--sp-sm);
+}
+
+.seccion-descripcion {
+  max-width: 560px;
+  color: var(--color-texto-dim);
+  font-size: 1rem;
+}
+
+.seccion-contenido {
+  padding: var(--sp-lg) 0;
+}
+
+/* Header por área */
+.teatro-header {
+  border-left: 3px solid var(--acento-teatro);
+  padding-left: var(--sp-md);
+}
+.academia-header {
+  border-left: 3px solid var(--acento-academia);
+  padding-left: var(--sp-md);
+}
+
+/* ─── TABS ──────────────────────────────────────────────── */
+.jpf-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--color-borde);
+  margin-bottom: var(--sp-lg);
+}
+
+.jpf-tab {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: none;
+  border: none;
+  color: var(--color-texto-dim);
+  padding: 0.8rem 1.5rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--dur),
+    border-color var(--dur);
+  margin-bottom: -1px;
+}
+
+.jpf-tab:hover {
+  color: var(--color-blanco);
+}
+
+.jpf-tab.active {
+  color: var(--color-blanco);
+  border-bottom-color: var(--acento-teatro);
+}
+
+.tab-panel {
+  display: none;
+}
+.tab-panel.active {
+  display: block;
+}
+
+/* ─── BOTONES GENERALES ─────────────────────────────────── */
+.btn-jpf {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  border: 1px solid;
+  border-radius: 2px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur),
+    color var(--dur),
+    border-color var(--dur);
+}
+
+.btn-teatro {
+  color: var(--acento-teatro);
+  border-color: var(--acento-teatro);
+}
+.btn-teatro:hover {
+  background-color: var(--acento-teatro);
+  color: var(--color-negro);
+}
+
+.btn-academia {
+  color: var(--acento-academia);
+  border-color: var(--acento-academia);
+}
+.btn-academia:hover {
+  background-color: var(--acento-academia);
+  color: var(--color-negro);
+}
+
+.btn-cv,
+.btn-enviar {
+  color: var(--color-blanco);
+  border-color: var(--color-borde);
+  margin-top: var(--sp-md);
+}
+.btn-cv:hover,
+.btn-enviar:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-negro);
+}
+
+/* ─── FOOTER ────────────────────────────────────────────── */
+.jpf-footer {
+  background-color: var(--color-oscuro);
+  border-top: 1px solid var(--color-borde);
+  padding: var(--sp-lg) 0 var(--sp-md);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sp-md);
+  padding-bottom: var(--sp-md);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.footer-marca {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.footer-nombre {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-blanco);
+}
+
+.footer-desc {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--color-texto-dim);
+  text-transform: uppercase;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  transition: color var(--dur);
+}
+
+.footer-nav a:hover {
+  color: var(--color-blanco);
+}
+
+.footer-redes {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-redes a {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--color-texto-dim);
+  border: 1px solid var(--color-borde);
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+  transition:
+    color var(--dur),
+    border-color var(--dur);
+}
+
+.footer-redes a:hover {
+  color: var(--acento-teatro);
+  border-color: var(--acento-teatro);
+}
+
+.footer-copy {
+  padding-top: var(--sp-md);
+  text-align: center;
+}
+
+.footer-copy p {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--color-texto-dim);
+}
+
+/* ─── UTILIDADES ────────────────────────────────────────── */
+.sin-datos {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-texto-dim);
+  padding: var(--sp-lg) 0;
+  text-align: center;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  :root {
+    --sp-lg: 2.5rem;
+    --sp-xl: 3rem;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .jpf-tabs {
+    overflow-x: auto;
+  }
+  .jpf-tab {
+    white-space: nowrap;
+  }
+}

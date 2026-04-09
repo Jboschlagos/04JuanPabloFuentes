@@ -1,0 +1,150 @@
+/* ============================================================
+   bio.css — Sección Biografía
+   ============================================================ */
+
+.seccion-bio {
+  min-height: 100vh;
+}
+
+.bio-header {
+  background: linear-gradient(
+    160deg,
+    var(--color-oscuro) 0%,
+    rgba(200, 169, 110, 0.02) 100%
+  );
+  border-left: none;
+  padding-left: 0;
+}
+
+/* ─── GRID PRINCIPAL ────────────────────────────────────── */
+.bio-contenido {
+  padding: var(--sp-lg) 0;
+}
+
+.bio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: var(--sp-lg);
+  align-items: start;
+}
+
+/* ─── FOTOGRAFÍA ────────────────────────────────────────── */
+.bio-foto {
+  position: sticky;
+  top: calc(var(--navbar-h) + var(--sp-md));
+}
+
+.bio-foto img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(20%);
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  transition: filter 0.5s var(--ease);
+}
+
+.bio-foto:hover img {
+  filter: grayscale(0%);
+}
+
+/* ─── TEXTO ─────────────────────────────────────────────── */
+.bio-texto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.bio-intro {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--color-blanco);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.bio-texto p {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-texto-dim);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ─── FORMACIÓN ─────────────────────────────────────────── */
+.bio-formacion {
+  margin-top: var(--sp-md);
+  padding-top: var(--sp-md);
+  border-top: 1px solid var(--color-borde);
+}
+
+.bio-formacion h3 {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acento-teatro);
+  margin-bottom: var(--sp-sm);
+}
+
+.bio-formacion ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.bio-formacion li {
+  display: grid;
+  grid-template-columns: 55px 1fr;
+  gap: var(--sp-sm);
+  align-items: baseline;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.bio-formacion li:last-child {
+  border-bottom: none;
+}
+
+.formacion-año {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--acento-teatro);
+}
+
+.formacion-grado {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--color-blanco);
+  display: block;
+}
+
+.formacion-institucion {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  display: block;
+  margin-top: 2px;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .bio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bio-foto {
+    position: static;
+    max-width: 380px;
+  }
+
+  .bio-intro {
+    font-size: 1.1rem;
+  }
+}

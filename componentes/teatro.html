@@ -1,0 +1,49 @@
+<section class="seccion-teatro">
+  <!-- Header de sección -->
+  <div class="seccion-header teatro-header">
+    <div class="container">
+      <p class="seccion-label">Área</p>
+      <h1 class="seccion-titulo">Teatro</h1>
+      <p class="seccion-descripcion">
+        Trayectoria escénica como actor e intérprete, y obra como director de
+        escena.
+      </p>
+    </div>
+  </div>
+
+  <!-- Tabs: Actuación / Dirección -->
+  <div class="container seccion-contenido">
+    <div class="jpf-tabs" role="tablist">
+      <button class="jpf-tab active" data-tab="actuacion" role="tab">
+        Actuación
+      </button>
+      <button class="jpf-tab" data-tab="direccion" role="tab">Dirección</button>
+    </div>
+
+    <!-- ACTUACIÓN -->
+    <div id="tab-actuacion" class="tab-panel active">
+      <div id="grid-actuacion" class="obras-grid"></div>
+    </div>
+
+    <!-- DIRECCIÓN -->
+    <div id="tab-direccion" class="tab-panel">
+      <div id="grid-direccion" class="obras-grid"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Tabs internos (inline para no depender de un JS externo)
+  document.querySelectorAll(".jpf-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document
+        .querySelectorAll(".jpf-tab")
+        .forEach((b) => b.classList.remove("active"));
+      document
+        .querySelectorAll(".tab-panel")
+        .forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+    });
+  });
+</script>

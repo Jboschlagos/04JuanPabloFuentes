@@ -1,0 +1,209 @@
+/* ============================================================
+   contacto.css — Sección Contacto
+   ============================================================ */
+
+.seccion-contacto {
+  min-height: 100vh;
+}
+
+.contacto-header {
+  border-left: none;
+  background: linear-gradient(160deg, var(--color-oscuro) 0%, transparent 100%);
+  padding-left: 0;
+}
+
+/* ─── GRID PRINCIPAL ────────────────────────────────────── */
+.contacto-contenido {
+  padding: var(--sp-lg) 0;
+}
+
+.contacto-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: var(--sp-xl);
+  align-items: start;
+}
+
+/* ─── INFO DE CONTACTO ──────────────────────────────────── */
+.contacto-info {
+  position: sticky;
+  top: calc(var(--navbar-h) + var(--sp-md));
+}
+
+.contacto-info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-blanco);
+  line-height: 1.3;
+  margin-bottom: var(--sp-sm);
+}
+
+.contacto-info > p {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--color-texto-dim);
+  line-height: 1.7;
+  margin-bottom: var(--sp-md);
+}
+
+.contacto-email {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  color: var(--acento-teatro);
+  text-decoration: none;
+  margin-bottom: var(--sp-md);
+  transition: color var(--dur);
+  border-bottom: 1px solid var(--color-borde);
+  padding-bottom: var(--sp-md);
+}
+
+.contacto-email:hover {
+  color: var(--acento-hover);
+}
+
+.contacto-redes {
+  display: flex;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+}
+
+.red-link {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  text-decoration: none;
+  transition:
+    color var(--dur),
+    border-color var(--dur);
+}
+
+.red-link:hover {
+  color: var(--color-blanco);
+  border-color: var(--acento-academia);
+}
+
+/* ─── FORMULARIO ────────────────────────────────────────── */
+.contacto-form-wrap {
+  background-color: var(--color-oscuro);
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  padding: var(--sp-lg);
+}
+
+.contacto-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-grupo label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  background-color: var(--color-negro);
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+  color: var(--color-blanco);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.9rem;
+  width: 100%;
+  outline: none;
+  transition: border-color var(--dur);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form-grupo input::placeholder,
+.form-grupo textarea::placeholder {
+  color: var(--color-texto-dim);
+  opacity: 0.6;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus,
+.form-grupo textarea:focus {
+  border-color: var(--acento-teatro);
+}
+
+.form-grupo select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8278' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
+.form-grupo select option {
+  background-color: var(--color-oscuro);
+  color: var(--color-blanco);
+}
+
+.form-grupo textarea {
+  resize: vertical;
+  min-height: 130px;
+  line-height: 1.6;
+}
+
+.btn-enviar {
+  align-self: flex-start;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.btn-enviar:hover {
+  background-color: var(--color-blanco);
+  color: var(--color-negro);
+  border-color: var(--color-blanco);
+}
+
+.form-nota {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  color: var(--color-texto-dim);
+  opacity: 0.6;
+  margin: 0;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .contacto-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-lg);
+  }
+
+  .contacto-info {
+    position: static;
+  }
+
+  .contacto-form-wrap {
+    padding: var(--sp-md);
+  }
+}

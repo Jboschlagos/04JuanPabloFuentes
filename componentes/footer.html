@@ -1,0 +1,39 @@
+<footer class="jpf-footer">
+  <div class="container footer-inner">
+    <div class="footer-marca">
+      <span class="footer-nombre">Juan Pablo Fuentes</span>
+      <span class="footer-desc">Actor · Director · Investigador</span>
+    </div>
+
+    <nav class="footer-nav">
+      <a href="#teatro">Teatro</a>
+      <a href="#academia">Academia</a>
+      <a href="#bio">Biografía</a>
+      <a href="#prensa">Prensa</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="footer-redes">
+      <a href="https://instagram.com/" target="_blank" aria-label="Instagram"
+        >Ig</a
+      >
+      <a href="https://linkedin.com/in/" target="_blank" aria-label="LinkedIn"
+        >Li</a
+      >
+      <a
+        href="https://www.academia.edu/"
+        target="_blank"
+        aria-label="Academia.edu"
+        >Ac</a
+      >
+    </div>
+  </div>
+
+  <div class="footer-copy">
+    <p>© <span id="año-footer"></span> Juan Pablo Fuentes</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("año-footer").textContent = new Date().getFullYear();
+</script>

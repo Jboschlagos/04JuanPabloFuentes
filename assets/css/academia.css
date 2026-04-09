@@ -1,0 +1,356 @@
+/* ============================================================
+   academia.css — Sección Academia: Docencia e Investigación
+   ============================================================ */
+
+.seccion-academia {
+  min-height: 100vh;
+}
+
+.academia-header {
+  background: linear-gradient(
+    160deg,
+    var(--color-oscuro) 0%,
+    rgba(123, 154, 184, 0.04) 100%
+  );
+  padding-left: calc(var(--sp-md) + 3px);
+}
+
+/* Tab de academia usa acento azul */
+.seccion-academia .jpf-tab.active {
+  border-bottom-color: var(--acento-academia);
+}
+
+/* ─── LÍNEAS DE INVESTIGACIÓN ───────────────────────────── */
+.lineas-investigacion {
+  margin-bottom: var(--sp-lg);
+  padding: var(--sp-md);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--acento-academia);
+  background-color: var(--color-oscuro);
+}
+
+.subseccion-titulo {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acento-academia);
+  margin-bottom: var(--sp-sm);
+}
+
+.lineas-lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.lineas-lista li {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--color-texto-dim);
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+}
+
+/* ─── PUBLICACIONES ─────────────────────────────────────── */
+.pub-grupo {
+  margin-bottom: var(--sp-lg);
+}
+
+.pub-tipo-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--acento-academia);
+  margin-bottom: var(--sp-sm);
+  padding-bottom: var(--sp-xs);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.pub-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: var(--sp-sm);
+  padding: var(--sp-md) 0;
+  border-bottom: 1px solid var(--color-borde);
+  transition: background-color var(--dur);
+}
+
+.pub-item:hover {
+  background-color: rgba(255, 255, 255, 0.015);
+}
+
+.pub-año {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--acento-academia);
+  padding-top: 3px;
+  text-align: right;
+  border-right: 1px solid var(--color-borde);
+  padding-right: var(--sp-sm);
+}
+
+.pub-contenido {
+  padding-left: var(--sp-xs);
+}
+
+.pub-titulo {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--color-blanco);
+  margin: 0 0 0.3rem;
+  line-height: 1.3;
+}
+
+.pub-fuente {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  margin: 0 0 0.5rem;
+}
+
+.pub-resumen {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--color-texto-dim);
+  line-height: 1.6;
+  margin: 0.5rem 0;
+  max-width: 680px;
+}
+
+.pub-enlaces {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pub-link {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--acento-academia);
+  transition: color var(--dur);
+  text-decoration: none;
+}
+
+.pub-link:hover {
+  color: var(--color-blanco);
+}
+
+.pub-link.pdf {
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+}
+
+.pub-doi {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--color-texto-dim);
+  letter-spacing: 0.05em;
+}
+
+/* ─── DOCENCIA — TIMELINE ───────────────────────────────── */
+.docencia-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.docencia-timeline::before {
+  content: "";
+  position: absolute;
+  left: 90px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--color-borde);
+}
+
+.docencia-item {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: var(--sp-md);
+  padding: var(--sp-md) 0;
+  position: relative;
+}
+
+.docencia-item::before {
+  content: "";
+  position: absolute;
+  left: 90px;
+  top: calc(var(--sp-md) + 6px);
+  width: 9px;
+  height: 9px;
+  background-color: var(--acento-academia);
+  border-radius: 50%;
+  transform: translateX(-4px);
+  z-index: 1;
+}
+
+.docencia-periodo {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  color: var(--color-texto-dim);
+  text-align: right;
+  padding-right: var(--sp-sm);
+  padding-top: 4px;
+  line-height: 1.4;
+}
+
+.docencia-detalle {
+  padding-left: var(--sp-md);
+  padding-bottom: var(--sp-md);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.docencia-item:last-child .docencia-detalle {
+  border-bottom: none;
+}
+
+.docencia-cargo {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--color-blanco);
+  margin: 0 0 0.2rem;
+}
+
+.docencia-institucion {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  color: var(--acento-academia);
+  margin: 0 0 0.15rem;
+}
+
+.docencia-area {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  margin: 0 0 0.6rem;
+}
+
+.docencia-cursos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+}
+
+.docencia-cursos li {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--color-texto-dim);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 2px;
+}
+
+/* ─── PROYECTOS ─────────────────────────────────────────── */
+.proyectos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-md);
+}
+
+.proyecto-item {
+  padding: var(--sp-md);
+  border: 1px solid var(--color-borde);
+  border-left: 3px solid var(--acento-academia);
+  background-color: var(--color-oscuro);
+  transition: border-color var(--dur);
+}
+
+.proyecto-item:hover {
+  border-left-color: var(--acento-teatro);
+}
+
+.proyecto-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.proyecto-titulo {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--color-blanco);
+  margin: 0;
+}
+
+.proyecto-periodo {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--acento-academia);
+  white-space: nowrap;
+}
+
+.proyecto-meta,
+.proyecto-codigo {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-dim);
+  margin: 0.2rem 0;
+}
+
+.proyecto-descripcion {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--color-texto-dim);
+  line-height: 1.6;
+  margin: 0.6rem 0 0;
+}
+
+/* ─── RESPONSIVE ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .pub-item {
+    grid-template-columns: 1fr;
+  }
+
+  .pub-año {
+    text-align: left;
+    border-right: none;
+    border-bottom: 1px solid var(--color-borde);
+    padding-right: 0;
+    padding-bottom: 0.3rem;
+  }
+
+  .docencia-timeline::before {
+    left: 70px;
+  }
+  .docencia-timeline .docencia-item {
+    grid-template-columns: 70px 1fr;
+  }
+  .docencia-item::before {
+    left: 70px;
+  }
+}

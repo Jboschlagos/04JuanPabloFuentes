@@ -1,0 +1,92 @@
+<section class="seccion-contacto">
+  <div class="seccion-header contacto-header">
+    <div class="container">
+      <p class="seccion-label">Comunicación</p>
+      <h1 class="seccion-titulo">Contacto</h1>
+    </div>
+  </div>
+
+  <div class="container contacto-contenido">
+    <div class="contacto-grid">
+      <!-- Info directa -->
+      <div class="contacto-info">
+        <h2>Propuestas, colaboraciones<br />y consultas académicas</h2>
+        <p>
+          Para proyectos escénicos, invitaciones a ponencias,<br />entrevistas o
+          cualquier consulta:
+        </p>
+
+        <a href="mailto:contacto@juanpablofuentes.cl" class="contacto-email">
+          contacto@juanpablofuentes.cl
+        </a>
+
+        <div class="contacto-redes">
+          <a href="https://instagram.com/" target="_blank" class="red-link"
+            >Instagram</a
+          >
+          <a href="https://linkedin.com/in/" target="_blank" class="red-link"
+            >LinkedIn</a
+          >
+          <a href="https://www.academia.edu/" target="_blank" class="red-link"
+            >Academia.edu</a
+          >
+        </div>
+      </div>
+
+      <!-- Formulario simple -->
+      <div class="contacto-form-wrap">
+        <div class="contacto-form">
+          <div class="form-grupo">
+            <label for="cf-nombre">Nombre</label>
+            <input type="text" id="cf-nombre" placeholder="Tu nombre" />
+          </div>
+          <div class="form-grupo">
+            <label for="cf-email">Email</label>
+            <input type="email" id="cf-email" placeholder="tu@email.com" />
+          </div>
+          <div class="form-grupo">
+            <label for="cf-motivo">Motivo</label>
+            <select id="cf-motivo">
+              <option value="">Selecciona...</option>
+              <option value="teatro">Propuesta teatral</option>
+              <option value="academia">Colaboración académica</option>
+              <option value="prensa">Prensa / entrevista</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+          <div class="form-grupo">
+            <label for="cf-mensaje">Mensaje</label>
+            <textarea
+              id="cf-mensaje"
+              rows="5"
+              placeholder="Cuéntame en qué puedo ayudarte..."
+            ></textarea>
+          </div>
+          <button class="btn-jpf btn-enviar" onclick="enviarFormulario()">
+            Enviar mensaje
+          </button>
+          <p class="form-nota">
+            * Este formulario usa mailto. Asegúrate de tener un cliente de
+            correo configurado.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function enviarFormulario() {
+    const nombre = document.getElementById("cf-nombre").value;
+    const email = document.getElementById("cf-email").value;
+    const motivo = document.getElementById("cf-motivo").value;
+    const mensaje = document.getElementById("cf-mensaje").value;
+    const asunto = encodeURIComponent(
+      `[${motivo || "Contacto"}] Mensaje de ${nombre}`,
+    );
+    const cuerpo = encodeURIComponent(
+      `Nombre: ${nombre}\nEmail: ${email}\n\n${mensaje}`,
+    );
+    window.location.href = `mailto:contacto@juanpablofuentes.cl?subject=${asunto}&body=${cuerpo}`;
+  }
+</script>
